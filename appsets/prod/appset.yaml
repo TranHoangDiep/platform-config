@@ -1,0 +1,115 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: prod-helm-platforms
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+
+  generators:
+    - list:
+        elements:
+          - name: karpenter
+            namespace: karpenter
+            syncWave: "1"
+            valueFile: values-prod.yaml
+
+          - name: karpenter-node
+            namespace: karpenter
+            syncWave: "2"
+            valueFile: values-prod.yaml
+        
+          - name: storage
+            namespace: kube-system
+            syncWave: "1"
+            valueFile: values.yaml
+
+          - name: aws-loadbalancer-controller
+            namespace: kube-system
+            syncWave: "2"
+            valueFile: values-prod.yaml
+
+          # - name: external-secrets
+          #   namespace: external-secrets
+          #   syncWave: "3"
+          #   valueFile: values-prod.yaml
+
+          # - name: kube-prometheus-stack
+          #   namespace: monitoring
+          #   syncWave: "3"
+          #   valueFile: values-prod.yaml
+
+          # - name: keda
+          #   namespace: keda
+          #   syncWave: "3"
+          #   valueFile: values-prod.yaml
+
+          - name: redis
+            namespace: apps
+            syncWave: "3"
+            valueFile: values-prod.yaml
+
+          - name: traefik
+            namespace: traefik
+            syncWave: "3"
+            valueFile: values-prod.yaml
+
+  strategy:
+    type: RollingSync
+    rollingSync:
+      steps:
+        - matchExpressions:
+            - key: syncWave
+              operator: In
+              values:
+                - "1"
+        - matchExpressions:
+            - key: syncWave
+              operator: In
+              values:
+                - "2"
+        - matchExpressions:
+            - key: syncWave
+              operator: In
+              values:
+                - "3"
+
+  template:
+    metadata:
+      name: "{{ .name }}-prod"
+      annotations:
+        argocd.argoproj.io/sync-wave: "{{ .syncWave }}"
+      labels:
+        environment: prod
+        app: "{{ .name }}"
+        type: charts-local
+        syncWave: "{{ .syncWave }}"
+    spec:
+      project: prod-platforms
+      source:
+        repoURL: https://agris-ho@dev.azure.com/agris-ho/digifactory/_git/Platform-Config
+        targetRevision: main
+        path: platforms/{{ .name }}
+        helm:
+          releaseName: "{{ .name }}"
+          valueFiles: 
+            - "{{ .valueFile }}"
+
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{ .namespace }}"
+
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+          - ServerSideApply=true
+        retry:
+          limit: 3
+          backoff:
+            duration: 30s
+            factor: 2
+            maxDuration: 3m

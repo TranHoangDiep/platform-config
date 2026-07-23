@@ -1,0 +1,90 @@
+alertmanager:
+  alertmanagerSpec:
+    tolerations:
+      - key: "platforms"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"
+  ingress:
+    enabled: false
+    ingressClassName: "alb"
+    hosts:
+      - "alertmanager.ecvhub.net"
+    paths:
+      - /
+
+grafana:
+  adminPassword: "Admin@123!@#"
+  tolerations:
+    - key: "platforms"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
+  ingress:
+    enabled: false
+    ingressClassName: "alb"
+    hosts:
+      - "grafana.ecvhub.net"
+    path: /
+  persistence:
+    enabled: true
+    storageClassName: "ebs-sc"
+    accessModes:
+      - ReadWriteOnce
+    size: 20Gi
+
+prometheus:
+  ingress:
+    enabled: false
+    ingressClassName: "alb"
+    hosts:
+      - "prometheus.ecvhub.net"
+    paths:
+      - /
+  prometheusSpec:
+    tolerations:
+      - key: "platforms"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"
+    storageSpec:
+    # Using PersistentVolumeClaim
+      volumeClaimTemplate:
+        spec:
+          storageClassName: "ebs-sc"
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 50Gi
+
+    scrapeInterval: "1m"
+    evaluationInterval: "1m"
+
+prometheusOperator:  
+  admissionWebhooks:
+    deployment:
+      tolerations: 
+        - key: "platforms"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
+    patch:
+      tolerations:
+        - key: "platforms"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
+
+  tolerations:
+    - key: "platforms"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
+
+# Add tolerations for kube-state-metrics
+kube-state-metrics:
+  tolerations:
+    - key: "platforms"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"

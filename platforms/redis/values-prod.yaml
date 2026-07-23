@@ -1,0 +1,39 @@
+architecture: replication
+
+auth:
+  enabled: true
+  password: "R4nCbkftq3"
+
+master:
+  persistence:
+    enabled: true
+    size: 8Gi
+    storageClass: ebs-sc-retain
+  nodeSelector:
+    workload: system
+  tolerations:
+    - key: "CriticalAddonsOnly"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
+
+replica:
+  replicaCount: 3
+  persistence:
+    enabled: true
+    size: 8Gi
+    storageClass: ebs-sc-retain
+  nodeSelector:
+    workload: system
+  tolerations:
+    - key: "CriticalAddonsOnly"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
+
+sentinel:
+  enabled: true
+  masterSet: mymaster          
+  quorum: 2                    
+  downAfterMilliseconds: 60000 
+  failoverTimeout: 180000

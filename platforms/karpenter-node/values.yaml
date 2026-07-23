@@ -1,0 +1,18 @@
+clusterName: ""
+nodeRole: ""
+
+nodePools: []
+# - name: general
+#   capacityType: spot
+#   instanceCategory: ["c", "r"]
+#   instanceSizeExclude: ["nano", "micro", "small"]
+#   instanceGenerationMin: "2"
+#   instanceCpuMin: "2"
+#   labels:
+#     workloads: general
+#   taints: []
+#   limits:
+#     cpu: "16"
+#     memory: "64Gi"
+#   ebs:
+#     volumeSize: 50Gi

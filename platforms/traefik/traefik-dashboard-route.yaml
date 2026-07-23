@@ -1,0 +1,42 @@
+# secret.yaml
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: basic-auth-creds
+  namespace: traefik
+type: kubernetes.io/basic-auth
+stringData:
+  username: test
+  password: password
+
+---
+#2
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: basic-auth
+  namespace: traefik
+spec:
+  basicAuth:
+    secret: basic-auth-creds
+
+---
+#3
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: dashboard
+  namespace: traefik
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: PathPrefix(`/dashboard`) || PathPrefix(`/api`)
+      kind: Rule
+      services:
+        - name: api@internal
+          kind: TraefikService
+      middlewares:
+        - name: basic-auth
+          namespace: traefik

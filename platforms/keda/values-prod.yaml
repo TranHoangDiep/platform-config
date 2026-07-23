@@ -1,0 +1,8 @@
+tolerations:
+  - operator: "Equal"
+    key: "CriticalAddonsOnly"
+    value: "true"
+    effect: "NoSchedule"
+
+nodeSelector:
+  workload: "system"

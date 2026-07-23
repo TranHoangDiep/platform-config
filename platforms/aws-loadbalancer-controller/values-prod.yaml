@@ -1,0 +1,17 @@
+clusterName: agris-digifactory-prod-eks
+replicaCount: 2
+vpcId: vpc-051a0dfdc48d52f4c # thay đổi vpc của prod
+serviceAccount:
+  create: true
+  name: aws-load-balancer-controller-sa
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::728942240773:role/AWSLoadBalancerController-agris-digifactory-prod-eks-cluster # thay đổi sang account và name của secret
+
+tolerations:
+  - operator: "Equal"
+    key: "CriticalAddonsOnly"
+    value: "true"
+    effect: "NoSchedule"
+
+nodeSelector:
+  workload: "system"

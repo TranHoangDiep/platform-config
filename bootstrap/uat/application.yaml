@@ -1,0 +1,31 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: uat-platforms-bootstrap
+  namespace: argocd
+  labels:
+    managed-by: argocd
+    group: platforms
+    type: bootstrap
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: "https://agris-ho@dev.azure.com/agris-ho/digifactory/_git/Platform-Config" #nhớ thay đổi url khác
+    targetRevision: main
+    path: .
+    directory:
+      recurse: true
+      include: "{projects/uat.yaml,appsets/uat/*.yaml}"
+
+  destination:
+    server: "https://kubernetes.default.svc"
+    namespace: argocd
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

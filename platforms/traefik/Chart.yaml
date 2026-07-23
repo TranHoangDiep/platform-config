@@ -1,0 +1,32 @@
+apiVersion: v2
+name: traefik
+description: A Traefik based Kubernetes ingress controller
+type: application
+version: 40.2.0
+appVersion: v3.7.1
+kubeVersion: '>=1.25.0-0'
+keywords:
+  - traefik
+  - ingress
+  - networking
+home: https://traefik.io/
+sources:
+  - https://github.com/traefik/traefik-helm-chart
+  - https://github.com/traefik/traefik
+maintainers:
+  - name: mloiseleur
+    email: michel.loiseleur@traefik.io
+  - name: darkweaver87
+    email: remi.buisson@traefik.io
+  - name: jnoordsij
+icon: https://raw.githubusercontent.com/traefik/traefik/master/docs/content/assets/img/traefik.logo.png
+annotations:
+  traefik.io/proxy-min-version: v3.6.0
+  traefik.io/proxy-max-version: v3.7.1
+  traefik.io/hub-min-version: v3.19.3
+  traefik.io/hub-max-version: v3.20.2
+  artifacthub.io/changes: |
+    - "fix: remove Gateway API CRDs"
+    - "feat(provider): :sparkles: support crossProviderNamespaces on kubernetes providers"
+    - "feat(hub): :rocket: support traefik hub v3.20.2"
+    - "chore(release): 🚀 publish 40.2.0"

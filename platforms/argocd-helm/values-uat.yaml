@@ -1,0 +1,6 @@
+ingressRoute:
+  host: cd-agris-digifactory-uat.agris.com.vn
+  entryPoint: web
+  service:
+    name: argocd-helm-server
+    port: 80

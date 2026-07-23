@@ -1,0 +1,38 @@
+clusterName: agris-digifactory-uat-eks-cluster
+nodeRole: KarpenterNodeRole-agris-digifactory-uat-eks-cluster
+
+################################################################################
+# NodePool - Scheduling & Scaling Configuration
+################################################################################
+
+nodePools:
+  - name: applications
+    capacityType: on-demand
+    instanceCategory: ["c", "r", "m", "t"]
+    instanceSizeExclude: ["nano", "micro", "small"]
+    instanceGenerationMin: "2"
+    instanceCpuMin: "1"
+    arch: amd64
+    os: linux
+    labels:
+      workloads: applications
+    limits:
+      cpu: "8"
+      memory: "16Gi"
+    disruption:
+      consolidationPolicy: WhenEmptyOrUnderutilized
+      consolidateAfter: 30s
+
+################################################################################
+# NodeClass - EC2 Instance & Storage Configuration
+################################################################################
+
+nodeClasses:
+  - name: applications
+    amiAlias: al2023@latest
+    ebs:
+      volumeSize: 50Gi
+      volumeType: gp3
+      iops: 3000
+      throughput: 150
+      encrypted: true

@@ -1,0 +1,45 @@
+alertmanager:
+  ingress:
+    enabled: false
+    ingressClassName: "alb"
+    hosts:
+      - "alertmanager.agris.com.vn"
+    paths:
+      - /
+
+grafana:
+  adminPassword: "Admin@123!@#"
+  ingress:
+    enabled: false
+    ingressClassName: "alb"
+    hosts:
+      - "grafana.agris.com.vn"
+    path: /
+  persistence:
+    enabled: true
+    storageClassName: "ebs-sc"
+    accessModes:
+      - ReadWriteOnce
+    size: 20Gi
+
+prometheus:
+  ingress:
+    enabled: false
+    ingressClassName: "alb"
+    hosts:
+      - "prometheus.agris.com.vn"
+    paths:
+      - /
+  prometheusSpec:
+    storageSpec:
+    # Using PersistentVolumeClaim
+      volumeClaimTemplate:
+        spec:
+          storageClassName: "ebs-sc"
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 40Gi
+
+    scrapeInterval: "1m"
+    evaluationInterval: "1m"

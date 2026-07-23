@@ -1,0 +1,13 @@
+pvcs:
+  - name: blockchain-storage
+    namespace: traceability
+    storageClassName: ebs-sc-retain
+    accessMode: ReadWriteOnce
+    storage: 10Gi
+
+# pvcs:
+#   - name: <pvc-name>
+#     namespace: <namespace>
+#     storageClassName: ebs-sc-retain
+#     accessMode: ReadWriteOnce
+#     storage: 10Gi

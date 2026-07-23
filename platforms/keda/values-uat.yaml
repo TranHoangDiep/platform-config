@@ -1,0 +1,298 @@
+tolerations:
+  - operator: "Equal"
+    key: "CriticalAddonsOnly"
+    value: "true"
+    effect: "NoSchedule"
+
+nodeSelector:
+  workload: "system"
+
+scaledObjects:
+  # - name: scf-integration-api-office-hours
+  #   namespace: scf-v1-uat
+  #   spec:
+  #     scaleTargetRef:
+  #       apiVersion: apps/v1
+  #       kind: Deployment
+  #       name: scf-integration-api
+  #     minReplicaCount: 0
+  #     maxReplicaCount: 1
+  #     cooldownPeriod: 0
+  #     triggers:
+  #       - type: cron
+  #         metadata:
+  #           timezone: Asia/Ho_Chi_Minh
+  #           start: "00 8 * * 1-5"
+  #           end: "00 18 * * 1-5"
+  #           desiredReplicas: "1"
+
+
+  - name: agris-ocr-biz-card-office-hours
+    namespace: apps
+    spec:
+      scaleTargetRef:
+        apiVersion: apps/v1
+        kind: Deployment
+        name: agris-ocr-biz-card
+      minReplicaCount: 0
+      maxReplicaCount: 1
+      cooldownPeriod: 0
+      triggers:
+        - type: cron
+          metadata:
+            timezone: Asia/Ho_Chi_Minh
+            start: "00 8 * * 1-5"
+            end: "00 18 * * 1-5"
+            desiredReplicas: "1"
+
+  - name: smartfactory-apigateway-office-hours
+    namespace: apps
+    spec:
+      scaleTargetRef:
+        apiVersion: apps/v1
+        kind: Deployment
+        name: smartfactory-apigateway
+      minReplicaCount: 0
+      maxReplicaCount: 1
+      cooldownPeriod: 0
+      triggers:
+        - type: cron
+          metadata:
+            timezone: Asia/Ho_Chi_Minh
+            start: "00 8 * * 1-5"
+            end: "00 18 * * 1-5"
+            desiredReplicas: "1"
+
+  - name: smartfactory-apiintegration-office-hours
+    namespace: apps
+    spec:
+      scaleTargetRef:
+        apiVersion: apps/v1
+        kind: Deployment
+        name: smartfactory-apiintegration
+      minReplicaCount: 0
+      maxReplicaCount: 1
+      cooldownPeriod: 0
+      triggers:
+        - type: cron
+          metadata:
+            timezone: Asia/Ho_Chi_Minh
+            start: "00 8 * * 1-5"
+            end: "00 18 * * 1-5"
+            desiredReplicas: "1"
+
+  - name: smartfactory-identity-office-hours
+    namespace: apps
+    spec:
+      scaleTargetRef:
+        apiVersion: apps/v1
+        kind: Deployment
+        name: smartfactory-identity
+      minReplicaCount: 0
+      maxReplicaCount: 1
+      cooldownPeriod: 0
+      triggers:
+        - type: cron
+          metadata:
+            timezone: Asia/Ho_Chi_Minh
+            start: "00 8 * * 1-5"
+            end: "00 18 * * 1-5"
+            desiredReplicas: "1"
+
+  - name: smartfactory-manufacturing-api-office-hours
+    namespace: apps
+    spec:
+      scaleTargetRef:
+        apiVersion: apps/v1
+        kind: Deployment
+        name: smartfactory-manufacturing-api
+      minReplicaCount: 0
+      maxReplicaCount: 1
+      cooldownPeriod: 0
+      triggers:
+        - type: cron
+          metadata:
+            timezone: Asia/Ho_Chi_Minh
+            start: "00 8 * * 1-5"
+            end: "00 18 * * 1-5"
+            desiredReplicas: "1"
+
+  - name: smartfactory-masterdata-api-office-hours
+    namespace: apps
+    spec:
+      scaleTargetRef:
+        apiVersion: apps/v1
+        kind: Deployment
+        name: smartfactory-masterdata-api
+      minReplicaCount: 0
+      maxReplicaCount: 1
+      cooldownPeriod: 0
+      triggers:
+        - type: cron
+          metadata:
+            timezone: Asia/Ho_Chi_Minh
+            start: "00 8 * * 1-5"
+            end: "00 18 * * 1-5"
+            desiredReplicas: "1"
+
+  - name: smartfactory-mobileapigateway-office-hours
+    namespace: apps
+    spec:
+      scaleTargetRef:
+        apiVersion: apps/v1
+        kind: Deployment
+        name: smartfactory-mobileapigateway
+      minReplicaCount: 0
+      maxReplicaCount: 1
+      cooldownPeriod: 0
+      triggers:
+        - type: cron
+          metadata:
+            timezone: Asia/Ho_Chi_Minh
+            start: "00 8 * * 1-5"
+            end: "00 18 * * 1-5"
+            desiredReplicas: "1"
+
+  - name: smartfactory-notification-api-office-hours
+    namespace: apps
+    spec:
+      scaleTargetRef:
+        apiVersion: apps/v1
+        kind: Deployment
+        name: smartfactory-notification-api
+      minReplicaCount: 0
+      maxReplicaCount: 1
+      cooldownPeriod: 0
+      triggers:
+        - type: cron
+          metadata:
+            timezone: Asia/Ho_Chi_Minh
+            start: "00 8 * * 1-5"
+            end: "00 18 * * 1-5"
+            desiredReplicas: "1"
+
+  - name: smartfactory-qualitycontrol-api-office-hours
+    namespace: apps
+    spec:
+      scaleTargetRef:
+        apiVersion: apps/v1
+        kind: Deployment
+        name: smartfactory-qualitycontrol-api
+      minReplicaCount: 0
+      maxReplicaCount: 1
+      cooldownPeriod: 0
+      triggers:
+        - type: cron
+          metadata:
+            timezone: Asia/Ho_Chi_Minh
+            start: "00 8 * * 1-5"
+            end: "00 18 * * 1-5"
+            desiredReplicas: "1"
+
+  - name: smartfactory-rtsp-stream-office-hours
+    namespace: apps
+    spec:
+      scaleTargetRef:
+        apiVersion: apps/v1
+        kind: Deployment
+        name: smartfactory-rtsp-stream
+      minReplicaCount: 0
+      maxReplicaCount: 1
+      cooldownPeriod: 0
+      triggers:
+        - type: cron
+          metadata:
+            timezone: Asia/Ho_Chi_Minh
+            start: "00 8 * * 1-5"
+            end: "00 18 * * 1-5"
+            desiredReplicas: "1"
+
+  - name: smartfactory-storage-api-office-hours
+    namespace: apps
+    spec:
+      scaleTargetRef:
+        apiVersion: apps/v1
+        kind: Deployment
+        name: smartfactory-storage-api
+      minReplicaCount: 0
+      maxReplicaCount: 1
+      cooldownPeriod: 0
+      triggers:
+        - type: cron
+          metadata:
+            timezone: Asia/Ho_Chi_Minh
+            start: "00 8 * * 1-5"
+            end: "00 18 * * 1-5"
+            desiredReplicas: "1"
+
+  - name: smartfactory-usermanagement-api-office-hours
+    namespace: apps
+    spec:
+      scaleTargetRef:
+        apiVersion: apps/v1
+        kind: Deployment
+        name: smartfactory-usermanagement-api
+      minReplicaCount: 0
+      maxReplicaCount: 1
+      cooldownPeriod: 0
+      triggers:
+        - type: cron
+          metadata:
+            timezone: Asia/Ho_Chi_Minh
+            start: "00 8 * * 1-5"
+            end: "00 18 * * 1-5"
+            desiredReplicas: "1"
+
+  - name: smartfactory-web-office-hours
+    namespace: apps
+    spec:
+      scaleTargetRef:
+        apiVersion: apps/v1
+        kind: Deployment
+        name: smartfactory-web
+      minReplicaCount: 0
+      maxReplicaCount: 1
+      cooldownPeriod: 0
+      triggers:
+        - type: cron
+          metadata:
+            timezone: Asia/Ho_Chi_Minh
+            start: "00 8 * * 1-5"
+            end: "00 18 * * 1-5"
+            desiredReplicas: "1"
+
+  - name: smartfactory-traceability-office-hours
+    namespace: traceability
+    spec:
+      scaleTargetRef:
+        apiVersion: apps/v1
+        kind: Deployment
+        name: smartfactory-traceability
+      minReplicaCount: 0
+      maxReplicaCount: 1
+      cooldownPeriod: 0
+      triggers:
+        - type: cron
+          metadata:
+            timezone: Asia/Ho_Chi_Minh
+            start: "00 8 * * 1-5"
+            end: "00 18 * * 1-5"
+            desiredReplicas: "1"
+
+  - name: redis-node-office-hours
+    namespace: apps
+    spec:
+      scaleTargetRef:
+        apiVersion: apps/v1
+        kind: StatefulSet
+        name: redis-node
+      minReplicaCount: 0
+      maxReplicaCount: 3
+      cooldownPeriod: 0
+      triggers:
+        - type: cron
+          metadata:
+            timezone: Asia/Ho_Chi_Minh
+            start: "00 8 * * 1-5"
+            end: "00 18 * * 1-5"
+            desiredReplicas: "3"

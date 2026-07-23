@@ -1,0 +1,17 @@
+{{- range .Values.pvcs }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .name }}
+  namespace: {{ .namespace }}
+  annotations:
+    helm.sh/resource-policy: keep
+spec:
+  accessModes:
+    - {{ .accessMode | default "ReadWriteOnce" }}
+  storageClassName: {{ .storageClassName | default "ebs-sc-retain" }}
+  resources:
+    requests:
+      storage: {{ .storage | default "10Gi" }}
+---
+{{- end }}

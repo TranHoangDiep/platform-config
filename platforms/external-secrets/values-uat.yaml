@@ -1,0 +1,15 @@
+global:
+  tolerations:
+    - operator: "Equal"
+      key: "CriticalAddonsOnly"
+      value: "true"
+      effect: "NoSchedule"
+
+  nodeSelector:
+    workload: "system"
+
+serviceAccount:
+  create: true
+  name: external-secrets-sa
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::092276958729:role/ExternalSecretsOperator-agris-digifactory-uat-eks-cluster #thay đổi sang account của digifactory

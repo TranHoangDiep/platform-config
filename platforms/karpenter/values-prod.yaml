@@ -1,0 +1,24 @@
+nodeSelector:
+  karpenter.sh/controller: "true"
+
+settings:
+  clusterName: "agris-digifactory-prod-eks-cluster"
+  interruptionQueue: "agris-digifactory-prod-eks-cluster"
+  clusterEndpoint: ""
+
+dnsPolicy: "Default"
+
+controller:
+  resources:
+    requests:
+      cpu: 1
+      memory: 1Gi
+    limits:
+      cpu: 1
+      memory: 1Gi
+
+serviceAccount:
+  create: true
+  name: karpenter
+  annotations:
+    eks.amazonaws.com/role-arn: "arn:aws:iam::728942240773:role/KarpenterControllerRole-agris-digifactory-prod-eks-cluster"

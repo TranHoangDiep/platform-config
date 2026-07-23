@@ -1,0 +1,64 @@
+{{- range .Values.nodePools }}
+---
+apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: {{ .name }}-pool
+  labels:
+    managed-by: platform-config
+    app.kubernetes.io/part-of: karpenter
+    app.kubernetes.io/component: node-config
+spec:
+  template:
+    metadata:
+      labels:
+        {{- toYaml .labels | nindent 8 }}
+    spec:
+      nodeClassRef:
+        group: karpenter.k8s.aws
+        kind: EC2NodeClass
+        name: {{ .name }}-class
+      requirements:
+        - key: kubernetes.io/arch
+          operator: In
+          values: [{{ .arch | default "amd64" | quote }}]
+        - key: kubernetes.io/os
+          operator: In
+          values: [{{ .os | default "linux" | quote }}]
+        - key: karpenter.sh/capacity-type
+          operator: In
+          values: [{{ .capacityType | quote }}]
+        - key: karpenter.k8s.aws/instance-category
+          operator: In
+          values:
+            {{- toYaml .instanceCategory | nindent 12 }}
+        {{- if .instanceSizeExclude }}
+        - key: karpenter.k8s.aws/instance-size
+          operator: NotIn
+          values:
+            {{- toYaml .instanceSizeExclude | nindent 12 }}
+        {{- end }}
+        {{- if .instanceGenerationMin }}
+        - key: karpenter.k8s.aws/instance-generation
+          operator: Gt
+          values: [{{ .instanceGenerationMin | quote }}]
+        {{- end }}
+        {{- if .instanceCpuMin }}
+        - key: karpenter.k8s.aws/instance-cpu
+          operator: Gt
+          values: [{{ .instanceCpuMin | quote }}]
+        {{- end }}
+      {{- if .taints }}
+      taints:
+        {{- toYaml .taints | nindent 8 }}
+      {{- end }}
+  limits:
+    cpu: {{ .limits.cpu | quote }}
+    memory: {{ .limits.memory | quote }}
+  disruption:
+    consolidationPolicy: {{ .disruption.consolidationPolicy | default "WhenEmptyOrUnderutilized" }}
+    consolidateAfter: {{ .disruption.consolidateAfter | default "30s" }}
+    {{- if .disruption.expireAfter }}
+    expireAfter: {{ .disruption.expireAfter }}
+    {{- end }}
+{{- end }}

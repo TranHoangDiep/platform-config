@@ -1,0 +1,21 @@
+{{- range $index, $scaledObject := .Values.scaledObjects }}
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: {{ required (printf "scaledObjects[%d].name is required" $index) $scaledObject.name }}
+  namespace: {{ required (printf "scaledObjects[%d].namespace is required" $index) $scaledObject.namespace }}
+  labels:
+    app.kubernetes.io/managed-by: {{ $.Values.customManagedBy | default $.Release.Service }}
+    app.kubernetes.io/instance: {{ $.Release.Name }}
+    app.kubernetes.io/part-of: keda
+{{- with $scaledObject.labels }}
+{{ toYaml . | nindent 4 }}
+{{- end }}
+{{- with $scaledObject.annotations }}
+  annotations:
+{{ toYaml . | nindent 4 }}
+{{- end }}
+spec:
+{{ toYaml (required (printf "scaledObjects[%d].spec is required" $index) $scaledObject.spec) | nindent 2 }}
+{{- end }}

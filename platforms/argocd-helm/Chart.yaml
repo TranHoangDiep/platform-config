@@ -1,0 +1,6 @@
+apiVersion: v2
+name: argocd-helm
+description: Traefik IngressRoute expose Argo CD server  ra ngoai qua Traefik
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
